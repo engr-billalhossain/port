@@ -22,8 +22,6 @@ export function Skills() {
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <Reveal>
           <SectionHeading
-            index="02"
-            eyebrow={portfolio.sections.skills.eyebrow}
             title={portfolio.sections.skills.title}
             description={portfolio.sections.skills.description}
           />

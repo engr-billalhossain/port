@@ -1,17 +1,70 @@
-import { CircleCheck, Layers3, Lightbulb, Mail, MapPin, ShieldCheck, Sparkles } from "lucide-react";
+import {
+  Briefcase,
+  CalendarCheck,
+  CircleCheck,
+  Clock,
+  GraduationCap,
+  Layers3,
+  Lightbulb,
+  ShieldCheck,
+} from "lucide-react";
 import { portfolio } from "@/data/portfolio";
 import { Reveal } from "@/components/reveal";
 import { cardHoverStyles, cardStyles } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 
-const highlightIcons = [Layers3, Lightbulb, ShieldCheck];
+const highlightStyles = [
+  {
+    icon: Layers3,
+    iconColor: "bg-blue-500/10 text-blue-600 ring-blue-500/20 dark:text-blue-400",
+    labelColor: "text-blue-600 dark:text-blue-400",
+  },
+  {
+    icon: Lightbulb,
+    iconColor: "bg-violet-500/10 text-violet-600 ring-violet-500/20 dark:text-violet-400",
+    labelColor: "text-violet-600 dark:text-violet-400",
+  },
+  {
+    icon: ShieldCheck,
+    iconColor: "bg-emerald-500/10 text-emerald-600 ring-emerald-500/20 dark:text-emerald-400",
+    labelColor: "text-emerald-600 dark:text-emerald-400",
+  },
+] as const;
 
 export function About() {
   const facts = [
-    { label: "Based in", value: `${portfolio.location} (${portfolio.timezone})` },
-    { label: "Education", value: portfolio.quickFacts.education },
-    { label: "Graduation", value: portfolio.quickFacts.graduation.replace("Graduating ", "") },
-    { label: "Seeking", value: portfolio.goal },
+    {
+      label: "Availability",
+      value: portfolio.quickFacts.availability,
+      detail: portfolio.quickFacts.workMode,
+      icon: CalendarCheck,
+      iconClass: "text-success",
+      statusDot: true,
+    },
+    {
+      label: "Target Role",
+      value: portfolio.quickFacts.targetRole,
+      detail: "Web & Software Engineering",
+      icon: Briefcase,
+      iconClass: "text-brand",
+      statusDot: false,
+    },
+    {
+      label: "Academic",
+      value: portfolio.quickFacts.education,
+      detail: `${portfolio.quickFacts.major} · CGPA ${portfolio.quickFacts.cgpa}`,
+      icon: GraduationCap,
+      iconClass: "text-brand",
+      statusDot: false,
+    },
+    {
+      label: "Graduation",
+      value: portfolio.quickFacts.graduation,
+      detail: `${portfolio.location} (${portfolio.timezone})`,
+      icon: Clock,
+      iconClass: "text-brand-2",
+      statusDot: false,
+    },
   ];
 
   return (
@@ -59,10 +112,13 @@ export function About() {
                 </strong>
                 , alongside backend APIs and data design using{" "}
                 <strong className="font-semibold text-foreground">
-                  Express.js, .NET, PostgreSQL &amp; MongoDB
+                  Express.js, PostgreSQL &amp; MongoDB
                 </strong>
-                . I take pride in writing clean, maintainable code and approaching every problem
-                with curiosity and precision.
+                . I&apos;m also actively deepening my backend engineering skills in{" "}
+                <strong className="font-semibold text-foreground">.NET &amp; C#</strong>,
+                learning structured API design, clean architecture, and scalable backend
+                patterns. I take pride in writing clean, maintainable code and approaching every
+                problem with curiosity and precision.
               </p>
               <p>
                 With a strong foundation in{" "}
@@ -78,39 +134,96 @@ export function About() {
 
           <Reveal delay={0.14}>
             <dl className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2">
-              {facts.map((fact) => (
-                <div key={fact.label} className="bg-surface px-5 py-4">
-                  <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-                    {fact.label}
-                  </dt>
-                  <dd className="mt-1 text-sm font-medium text-foreground">{fact.value}</dd>
-                </div>
-              ))}
+              {facts.map((fact) => {
+                const Icon = fact.icon;
+                return (
+                  <div
+                    key={fact.label}
+                    className="bg-surface px-5 py-4 transition-colors duration-200 hover:bg-surface-2/60"
+                  >
+                    <dt className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+                      <Icon aria-hidden="true" className={cn("size-3.5", fact.iconClass)} />
+                      {fact.label}
+                    </dt>
+                    <dd className="mt-2 flex items-center gap-2 text-sm font-semibold text-foreground">
+                      {fact.statusDot ? (
+                        <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-success" />
+                      ) : null}
+                      {fact.value}
+                    </dd>
+                    <dd className="mt-1 text-xs leading-5 text-muted-foreground">
+                      {fact.detail}
+                    </dd>
+                  </div>
+                );
+              })}
             </dl>
           </Reveal>
         </div>
 
-        <div className="flex flex-col gap-4 lg:pt-14">
+        <div className="flex flex-col gap-4 lg:pt-2">
+          <Reveal>
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+              Core engineering strengths
+            </p>
+          </Reveal>
+
           {portfolio.about.highlights.map((highlight, index) => {
-            const Icon = highlightIcons[index] ?? Layers3;
+            const style = highlightStyles[index] ?? highlightStyles[0];
+            const Icon = style.icon;
 
             return (
               <Reveal key={highlight.title} delay={index * 0.08}>
-                <article className={cn(cardStyles, cardHoverStyles, "group flex gap-5 p-6")}>
-                  <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-brand/15 to-brand-2/15 text-brand ring-1 ring-brand/15 transition-transform duration-300 group-hover:scale-105">
-                    <Icon aria-hidden="true" className="size-5" />
-                  </span>
-                  <div>
-                    <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-brand-2">
-                      {highlight.label}
-                    </p>
-                    <h3 className="mt-1.5 text-lg font-semibold text-foreground">
-                      {highlight.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                      {highlight.description}
-                    </p>
+                <article className={cn(cardStyles, cardHoverStyles, "group p-6")}>
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="flex items-center gap-3.5">
+                      <span
+                        className={cn(
+                          "flex size-11 shrink-0 items-center justify-center rounded-xl ring-1 transition-transform duration-300 group-hover:scale-105",
+                          style.iconColor,
+                        )}
+                      >
+                        <Icon aria-hidden="true" className="size-5" />
+                      </span>
+                      <div>
+                        <p
+                          className={cn(
+                            "font-mono text-[11px] uppercase tracking-[0.16em]",
+                            style.labelColor,
+                          )}
+                        >
+                          {highlight.label}
+                        </p>
+                        <h3 className="mt-0.5 text-base font-semibold tracking-tight text-foreground sm:text-lg">
+                          {highlight.title}
+                        </h3>
+                      </div>
+                    </div>
+                    <span
+                      aria-hidden="true"
+                      className="font-mono text-xs text-muted-foreground/50"
+                    >
+                      0{index + 1}
+                    </span>
                   </div>
+
+                  <p className="mt-4 text-sm leading-6 text-muted-foreground">
+                    {highlight.description}
+                  </p>
+
+                  <ul
+                    className="mt-4 flex flex-wrap gap-1.5 border-t border-border/70 pt-4"
+                    aria-label={`${highlight.title} focus areas`}
+                  >
+                    {highlight.tags.map((tag) => (
+                      <li
+                        key={tag}
+                        className="rounded-md border border-border bg-surface-2/80 px-2.5 py-1 font-mono text-[11px] font-medium text-foreground/85"
+                      >
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
                 </article>
               </Reveal>
             );

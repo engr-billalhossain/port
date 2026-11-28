@@ -4,8 +4,14 @@ export type SkillGroup = {
   items: string[];
 };
 
+export type ProjectImage = {
+  src: string;
+  alt: string;
+  caption: string;
+};
+
 export type Project = {
-  id: "tuitora" | "bazardor" | "booknest";
+  id: string;
   name: string;
   type: string;
   summary: string;
@@ -13,8 +19,10 @@ export type Project = {
   features: string[];
   architecture: string;
   stack: string[];
-  demoUrl: string;
+  images: ProjectImage[];
+  demoUrl?: string;
   repositoryUrl: string;
+  serverRepositoryUrl?: string;
 };
 
 export type EducationItem = {
@@ -67,7 +75,12 @@ export const portfolio = {
   },
   quickFacts: {
     education: "BSc CSE · AIUB",
-    graduation: "Graduating Jan 2027",
+    major: "Software Engineering",
+    cgpa: "3.15",
+    graduation: "Expected Jan 2027",
+    availability: "Immediate",
+    workMode: "On-site (Dhaka) · Hybrid · Remote",
+    targetRole: "SWE / Full-Stack Intern",
   },
   // The stack shown in the hero ticker and the profile card.
   coreStack: [
@@ -99,20 +112,23 @@ export const portfolio = {
       {
         title: "Full-Stack Delivery",
         description:
-          "Connect accessible, responsive interfaces to well-structured REST APIs, auth flows and databases.",
+          "Build and ship end-to-end web apps — connecting responsive Next.js interfaces to secure REST APIs, authentication, payments, and PostgreSQL or MongoDB.",
         label: "Design → Deliver",
+        tags: ["Next.js & TypeScript", "REST APIs & Auth", "Stripe & Databases"],
       },
       {
-        title: "Problem Solving",
+        title: "Problem Solving & DSA",
         description:
-          "Strong programming fundamentals across C++, Java and Python to reason about trade-offs and edge cases.",
+          "Trained in Data Structures & Algorithms through Phitron with strong fundamentals in C/C++, Java, and Python to design clean, efficient solutions.",
         label: "Think → Improve",
+        tags: ["Phitron DSA", "C / C++ & Java", "Python & OOP"],
       },
       {
-        title: "Quality & Testing",
+        title: "Quality & Testing (SQT)",
         description:
-          "A Software Quality Testing mindset applied to requirements, implementation and code review.",
+          "Apply Software Quality Testing practices across every release — authoring structured test cases, running manual QA passes, and logging clear bug reports.",
         label: "Build → Verify",
+        tags: ["Manual QA", "Test Case Design", "Bug Reporting"],
       },
     ],
   },
@@ -214,9 +230,27 @@ export const projects: Project[] = [
     ],
     architecture:
       "A Next.js and TypeScript client consumes a Node.js REST API. Authentication protects user-specific routes, and learning data is persisted in MongoDB behind the application boundary. Deployed on Vercel.",
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Node.js", "MongoDB"],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "Node.js", "MongoDB"],
+    images: [
+      {
+        src: "/tuitora/1.png",
+        alt: "Tuitora landing page and tuition search",
+        caption: "Home & Search",
+      },
+      {
+        src: "/tuitora/2.png",
+        alt: "Tuitora admin platform overview and Stripe revenue dashboard",
+        caption: "Admin Overview",
+      },
+      {
+        src: "/tuitora/3.png",
+        alt: "Tuitora tutor dashboard for managing batches and applicants",
+        caption: "Tutor Dashboard",
+      },
+    ],
     demoUrl: "https://tuitora-client.vercel.app",
-    repositoryUrl: "https://github.com/engr-billalhossain",
+    repositoryUrl: "https://github.com/engr-billalhossain/tuitora-client",
+    serverRepositoryUrl: "https://github.com/engr-billalhossain/tuitora-server",
   },
   {
     id: "bazardor",
@@ -233,10 +267,27 @@ export const projects: Project[] = [
       "Thoughtful loading, empty and error states across the interface.",
     ],
     architecture:
-      "A component-driven Next.js storefront backed by Express.js product and order APIs with PostgreSQL for relational data. Payment processing is isolated behind a server-side integration.",
-    stack: ["Next.js", "React", "TypeScript", "Express.js", "PostgreSQL"],
+      "A component-driven Next.js and shadcn/ui interface backed by Express.js APIs for product pricing, category filtering, and market comparisons.",
+    stack: ["Next.js", "React", "TypeScript", "shadcn/ui", "Express.js"],
+    images: [
+      {
+        src: "/bazardor/1.png",
+        alt: "Bazardor homepage with live daily market price ticker",
+        caption: "Daily Price Tracker",
+      },
+      {
+        src: "/bazardor/2.png",
+        alt: "Bazardor product price breakdown across markets and divisions",
+        caption: "Market Comparison",
+      },
+      {
+        src: "/bazardor/3.png",
+        alt: "Bazardor category listing with price change indicators",
+        caption: "Category View",
+      },
+    ],
     demoUrl: "https://bazardor-dotcom.vercel.app",
-    repositoryUrl: "https://github.com/engr-billalhossain",
+    repositoryUrl: "https://github.com/engr-billalhossain/bazardor-dotcom",
   },
   {
     id: "booknest",
@@ -254,9 +305,63 @@ export const projects: Project[] = [
     ],
     architecture:
       "A React and TypeScript client reads and updates the catalogue through typed Node.js API endpoints. User collections are stored in MongoDB separately from shared book data.",
-    stack: ["React", "TypeScript", "Tailwind CSS", "Node.js", "MongoDB"],
+    stack: ["React", "TypeScript", "Tailwind CSS", "shadcn/ui", "Node.js", "MongoDB"],
+    images: [
+      {
+        src: "/booknest/1.png",
+        alt: "BookNest community library landing page",
+        caption: "Community Library",
+      },
+      {
+        src: "/booknest/2.png",
+        alt: "BookNest add new book form with cover upload",
+        caption: "Add New Book",
+      },
+      {
+        src: "/booknest/3.png",
+        alt: "BookNest personal reading corner and borrowed books table",
+        caption: "My Borrows",
+      },
+    ],
     demoUrl: "https://booknest-client-seven.vercel.app",
-    repositoryUrl: "https://github.com/engr-billalhossain",
+    repositoryUrl: "https://github.com/engr-billalhossain/booknest-client",
+    serverRepositoryUrl: "https://github.com/engr-billalhossain/booknest-server",
+  },
+  {
+    id: "smart-care",
+    name: "Smart Care",
+    type: "HealthTech · Appointment & Booking",
+    summary:
+      "A patient appointment and doctor booking application built with C# and MySQL for streamlined scheduling, doctor discovery, and care management.",
+    description:
+      "Smart Care simplifies how patients find doctors, book appointments, and manage visits. Built with C# and a MySQL relational database covering doctor schedules, patient records, and appointment workflows.",
+    features: [
+      "Doctor discovery with specialty filtering and schedule availability.",
+      "Streamlined patient appointment booking and visit tracking.",
+      "Role-based access for patients, doctors, and clinic administrators.",
+      "Structured C# application logic backed by a relational MySQL database.",
+    ],
+    architecture:
+      "Built with C# and MySQL, using relational schema design for doctors, patients, and appointments with clean separation between UI workflows and database queries.",
+    stack: ["C#", "MySQL"],
+    images: [
+      {
+        src: "/smart-care/1.png",
+        alt: "Smart Care homepage and doctor discovery",
+        caption: "Doctor Discovery",
+      },
+      {
+        src: "/smart-care/2.png",
+        alt: "Smart Care patient appointment booking flow",
+        caption: "Appointment Booking",
+      },
+      {
+        src: "/smart-care/3.png",
+        alt: "Smart Care schedule and clinic management dashboard",
+        caption: "Care Dashboard",
+      },
+    ],
+    repositoryUrl: "https://github.com/engr-billalhossain/Smart-Care",
   },
 ];
 

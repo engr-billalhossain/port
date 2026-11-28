@@ -8,7 +8,6 @@ import { buttonStyles } from "@/lib/styles";
 function ProfilePortrait() {
   return (
     <div className="relative mx-auto w-full max-w-[380px] lg:max-w-[430px]">
-      {/* Subtle studio shadow & soft rim glow behind the transparent portrait */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-6 top-10 bottom-4 -z-10 rounded-full bg-linear-to-b from-brand/22 via-brand-2/12 to-transparent blur-3xl dark:from-brand/24 dark:via-brand-2/14"
@@ -66,8 +65,7 @@ export function Hero() {
           </p>
 
           <p className="mt-8 font-mono text-sm text-muted-foreground">
-            Hi, I&apos;m <span className="font-semibold text-foreground">{portfolio.name}</span>{" "}
-            <span className="text-brand">/</span> {portfolio.role}
+            Hi, I&apos;m <span className="font-semibold text-foreground">{portfolio.name}</span>
           </p>
           <h1
             id="hero-title"

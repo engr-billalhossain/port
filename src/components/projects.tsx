@@ -1,8 +1,11 @@
-import { ArrowUpRight, BookOpen, Check, GraduationCap, ShoppingBag } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+"use client";
+
+import { useState } from "react";
+import { ArrowUpRight, Check, ChevronDown, ChevronUp, ExternalLink, Server } from "lucide-react";
 import { portfolio, projects } from "@/data/portfolio";
 import type { Project } from "@/data/portfolio";
 import { GithubMark } from "@/components/brand-icons";
+import { ProjectCarousel } from "@/components/project-carousel";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { Separator } from "@/components/ui/separator";
@@ -17,108 +20,22 @@ import {
 import { buttonStyles, cardHoverStyles, cardStyles, chipStyles } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 
-const projectVisuals: Record<
-  Project["id"],
-  { icon: LucideIcon; tint: string; accent: string }
-> = {
-  tuitora: {
-    icon: GraduationCap,
-    tint: "from-brand/20 via-brand/5 to-transparent",
-    accent: "bg-brand",
-  },
-  bazardor: {
-    icon: ShoppingBag,
-    tint: "from-brand-2/20 via-brand-2/5 to-transparent",
-    accent: "bg-brand-2",
-  },
-  booknest: {
-    icon: BookOpen,
-    tint: "from-sky-500/20 via-sky-500/5 to-transparent",
-    accent: "bg-sky-500",
-  },
-};
-
-function hostOf(url: string) {
-  try {
-    return new URL(url).host;
-  } catch {
-    return url;
-  }
-}
-
-/** A stylised browser-window mock-up of the product. */
-function ProjectPreview({ project }: { project: Project }) {
-  const visual = projectVisuals[project.id];
-  const Icon = visual.icon;
-
-  return (
-    <div
-      role="img"
-      aria-label={`${project.name} stylised product preview`}
-      className="relative overflow-hidden rounded-xl border border-border bg-background"
-    >
-      <div className="flex items-center gap-1.5 border-b border-border bg-surface/80 px-3 py-2">
-        <span className="size-2 rounded-full bg-[#ff5f57]/80" />
-        <span className="size-2 rounded-full bg-[#febc2e]/80" />
-        <span className="size-2 rounded-full bg-[#28c840]/80" />
-        <span className="mx-auto truncate rounded-md bg-background/80 px-3 py-0.5 font-mono text-[10px] text-muted-foreground">
-          {hostOf(project.demoUrl)}
-        </span>
-      </div>
-
-      <div className={cn("relative grid h-44 grid-cols-[3.25rem_1fr] bg-linear-to-br", visual.tint)}>
-        <div className="flex flex-col items-center gap-2.5 border-r border-border/70 py-3">
-          <span
-            className={cn(
-              "flex size-7 items-center justify-center rounded-lg text-white shadow-md",
-              visual.accent,
-            )}
-          >
-            <Icon aria-hidden="true" className="size-3.5" />
-          </span>
-          <span className="h-1.5 w-6 rounded-full bg-foreground/15" />
-          <span className="h-1.5 w-6 rounded-full bg-foreground/10" />
-          <span className="h-1.5 w-6 rounded-full bg-foreground/10" />
-        </div>
-        <div className="p-3.5">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-foreground">{project.name}</span>
-            <span className={cn("h-4 w-12 rounded-full opacity-80", visual.accent)} />
-          </div>
-          <span className="mt-2 block h-1.5 w-2/3 rounded-full bg-foreground/10" />
-          <div className="mt-3.5 grid grid-cols-3 gap-2">
-            {[0, 1, 2].map((item) => (
-              <div
-                key={item}
-                className="rounded-lg border border-border/80 bg-surface/80 p-2 shadow-sm transition-transform duration-500 group-hover:-translate-y-0.5"
-                style={{ transitionDelay: `${item * 60}ms` }}
-              >
-                <span className={cn("block h-8 rounded-md opacity-25", visual.accent)} />
-                <span className="mt-1.5 block h-1 w-full rounded-full bg-foreground/15" />
-                <span className="mt-1 block h-1 w-2/3 rounded-full bg-foreground/10" />
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function CaseStudy({ project }: { project: Project }) {
   return (
     <Dialog>
-      <DialogTrigger
-        render={
-          <button
-            type="button"
-            className={buttonStyles("ghost", "sm", "px-3")}
-            aria-label={`Read the ${project.name} case study`}
-          >
-            Case study
-          </button>
-        }
-      />
+      <h3 className="text-lg font-semibold tracking-tight text-foreground sm:text-xl">
+        <DialogTrigger
+          render={
+            <button
+              type="button"
+              className="cursor-pointer text-left transition-colors hover:text-brand focus-visible:underline focus-visible:outline-none"
+              aria-label={`Read the ${project.name} case study`}
+            >
+              {project.name}
+            </button>
+          }
+        />
+      </h3>
       <DialogContent className="max-h-[85svh] max-w-2xl overflow-y-auto border border-border bg-surface p-6 text-foreground shadow-2xl shadow-black/40 sm:max-w-2xl sm:p-8">
         <DialogHeader>
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-brand">
@@ -131,6 +48,12 @@ function CaseStudy({ project }: { project: Project }) {
             {project.description}
           </DialogDescription>
         </DialogHeader>
+
+        <ProjectCarousel
+          project={project}
+          aspectClass="aspect-[19/10]"
+          className="rounded-xl border border-border"
+        />
 
         <div className="mt-2">
           <h4 className="text-sm font-semibold text-foreground">Key features</h4>
@@ -167,39 +90,59 @@ function CaseStudy({ project }: { project: Project }) {
         </div>
 
         <div className="mt-2 flex flex-wrap gap-3">
-          <a
-            href={project.demoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={buttonStyles("primary", "md")}
-          >
-            Live demo
-            <ArrowUpRight aria-hidden="true" />
-          </a>
+          {project.demoUrl ? (
+            <a
+              href={project.demoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonStyles("primary", "md")}
+            >
+              Live demo
+              <ArrowUpRight aria-hidden="true" />
+            </a>
+          ) : null}
           <a
             href={project.repositoryUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={buttonStyles("secondary", "md")}
+            className={buttonStyles(project.demoUrl ? "secondary" : "primary", "md")}
           >
             <GithubMark className="size-4" />
-            Source code
+            {project.serverRepositoryUrl ? "Client repo" : "Source code"}
           </a>
+          {project.serverRepositoryUrl ? (
+            <a
+              href={project.serverRepositoryUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonStyles("secondary", "md")}
+            >
+              <Server aria-hidden="true" className="size-4" />
+              Server repo
+            </a>
+          ) : null}
         </div>
       </DialogContent>
     </Dialog>
   );
 }
 
+const INITIAL_VISIBLE_PROJECTS = 6;
+
 export function Projects() {
+  const [showAll, setShowAll] = useState(false);
+  const hasMore = projects.length > INITIAL_VISIBLE_PROJECTS;
+  const visibleProjects = showAll
+    ? projects
+    : projects.slice(0, INITIAL_VISIBLE_PROJECTS);
+  const remainingCount = projects.length - INITIAL_VISIBLE_PROJECTS;
+
   return (
     <section id="projects" className="scroll-mt-20 py-24 sm:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <Reveal>
             <SectionHeading
-              index="03"
-              eyebrow={portfolio.sections.projects.eyebrow}
               title={portfolio.sections.projects.title}
               description={portfolio.sections.projects.description}
             />
@@ -222,80 +165,108 @@ export function Projects() {
         </div>
 
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project, index) => (
-            <Reveal key={project.id} delay={index * 0.07} className="h-full">
-              <article className={cn(cardStyles, cardHoverStyles, "group flex h-full flex-col p-4")}>
-                <ProjectPreview project={project} />
+          {visibleProjects.map((project, index) => (
+            <Reveal key={project.id} delay={(index % 3) * 0.07} className="h-full">
+              <article className={cn(cardStyles, cardHoverStyles, "group flex h-full flex-col overflow-hidden")}>
+                <ProjectCarousel
+                  project={project}
+                  startDelayMs={(index % 3) * 900}
+                  className="border-b border-border/60"
+                />
 
-                <div className="flex flex-1 flex-col px-2 pt-5">
-                  <div className="flex items-center justify-between gap-3">
-                    <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-brand">
-                      {project.type}
-                    </p>
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-success/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-success">
-                      <span className="size-1.5 rounded-full bg-success" />
-                      Live
-                    </span>
+                <div className="flex flex-1 flex-col p-5 sm:p-6">
+                  <div className="flex items-start justify-between gap-3">
+                    <CaseStudy project={project} />
+                    <div className="flex shrink-0 items-center gap-1 pt-0.5 text-muted-foreground">
+                      <a
+                        href={project.repositoryUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={project.serverRepositoryUrl ? "Client repository" : "Source code"}
+                        aria-label={
+                          project.serverRepositoryUrl
+                            ? `View ${project.name} client repository on GitHub`
+                            : `View ${project.name} source code on GitHub`
+                        }
+                        className="inline-flex size-7 items-center justify-center rounded-md transition-colors hover:bg-surface-2 hover:text-foreground"
+                      >
+                        <GithubMark className="size-4" />
+                      </a>
+                      {project.serverRepositoryUrl ? (
+                        <a
+                          href={project.serverRepositoryUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title="Server repository"
+                          aria-label={`View ${project.name} server repository on GitHub`}
+                          className="inline-flex size-7 items-center justify-center rounded-md transition-colors hover:bg-surface-2 hover:text-foreground"
+                        >
+                          <Server aria-hidden="true" className="size-4" />
+                        </a>
+                      ) : null}
+                      {project.demoUrl ? (
+                        <a
+                          href={project.demoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title="Live demo"
+                          aria-label={`Open ${project.name} live demo in a new tab`}
+                          className="inline-flex size-7 items-center justify-center rounded-md transition-colors hover:bg-surface-2 hover:text-foreground"
+                        >
+                          <ExternalLink aria-hidden="true" className="size-4" />
+                        </a>
+                      ) : null}
+                    </div>
                   </div>
-                  <h3 className="mt-2 text-xl font-semibold tracking-tight text-foreground">
-                    {project.name}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-6 text-muted-foreground">
+
+                  <p className="mt-3 text-sm leading-6 text-muted-foreground">
                     {project.summary}
                   </p>
 
-                  <ul className="mt-4 space-y-2">
-                    {project.features.slice(0, 2).map((feature) => (
-                      <li key={feature} className="flex gap-2.5 text-[13px] leading-5 text-foreground/80">
-                        <Check aria-hidden="true" className="mt-0.5 size-3.5 shrink-0 text-brand-2" />
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-
-                  <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Technology stack">
+                  <ul className="mt-auto flex flex-wrap gap-1.5 pt-5" aria-label="Technology stack">
                     {project.stack.map((technology) => (
-                      <li key={technology} className={cn(chipStyles, "px-2 py-0.5 text-[11px]")}>
+                      <li
+                        key={technology}
+                        className="rounded-md border border-border bg-surface-2/70 px-2.5 py-1 text-xs font-medium text-muted-foreground"
+                      >
                         {technology}
                       </li>
                     ))}
                   </ul>
-
-                  <div className="mt-auto pt-6">
-                  <div className="flex items-center gap-2 border-t border-border pt-4">
-                    <a
-                      href={project.demoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Open ${project.name} live demo in a new tab`}
-                      className={buttonStyles("primary", "sm")}
-                    >
-                      Live demo
-                      <ArrowUpRight aria-hidden="true" className="size-3.5" />
-                    </a>
-                    <a
-                      href={project.repositoryUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`View ${project.name} source code on GitHub`}
-                      className={buttonStyles(
-                        "secondary",
-                        "icon-sm",
-                        "text-muted-foreground hover:text-foreground",
-                      )}
-                    >
-                      <GithubMark className="size-4" />
-                    </a>
-                    <span className="ml-auto">
-                      <CaseStudy project={project} />
-                    </span>
-                  </div>
-                  </div>
                 </div>
               </article>
             </Reveal>
           ))}
         </div>
+
+        {hasMore ? (
+          <div className="mt-10 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAll((prev) => !prev)}
+              aria-expanded={showAll}
+              className={buttonStyles("secondary", "lg", "group")}
+            >
+              {showAll ? (
+                <>
+                  Show less
+                  <ChevronUp
+                    aria-hidden="true"
+                    className="size-4 transition-transform duration-200 group-hover:-translate-y-0.5"
+                  />
+                </>
+              ) : (
+                <>
+                  See more projects ({remainingCount} more)
+                  <ChevronDown
+                    aria-hidden="true"
+                    className="size-4 transition-transform duration-200 group-hover:translate-y-0.5"
+                  />
+                </>
+              )}
+            </button>
+          </div>
+        ) : null}
       </div>
     </section>
   );
