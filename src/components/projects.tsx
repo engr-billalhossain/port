@@ -1,14 +1,11 @@
-import {
-  ArrowUpRight,
-  BookOpen,
-  Code2,
-  GraduationCap,
-  ShoppingBag,
-} from "lucide-react";
+import { ArrowUpRight, BookOpen, Check, GraduationCap, ShoppingBag } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { portfolio, projects } from "@/data/portfolio";
+import type { Project } from "@/data/portfolio";
+import { GithubMark } from "@/components/brand-icons";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
+import { Separator } from "@/components/ui/separator";
 import {
   Dialog,
   DialogContent,
@@ -17,211 +14,282 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { buttonStyles, cardHoverStyles, cardStyles, chipStyles } from "@/lib/styles";
+import { cn } from "@/lib/utils";
 
 const projectVisuals: Record<
-  (typeof projects)[number]["id"],
-  { icon: LucideIcon; gradient: string; label: string }
+  Project["id"],
+  { icon: LucideIcon; tint: string; accent: string }
 > = {
   tuitora: {
     icon: GraduationCap,
-    gradient: "from-indigo-500/25 via-surface to-violet/20",
-    label: "Learn with direction",
+    tint: "from-brand/20 via-brand/5 to-transparent",
+    accent: "bg-brand",
   },
   bazardor: {
     icon: ShoppingBag,
-    gradient: "from-violet/25 via-surface to-fuchsia-500/15",
-    label: "Discover something useful",
+    tint: "from-brand-2/20 via-brand-2/5 to-transparent",
+    accent: "bg-brand-2",
   },
   booknest: {
     icon: BookOpen,
-    gradient: "from-blue-500/20 via-surface to-primary/20",
-    label: "Make room for good stories",
+    tint: "from-sky-500/20 via-sky-500/5 to-transparent",
+    accent: "bg-sky-500",
   },
 };
 
-function ProjectPreview({
-  projectId,
-  name,
-}: {
-  projectId: (typeof projects)[number]["id"];
-  name: string;
-}) {
-  const visual = projectVisuals[projectId];
+function hostOf(url: string) {
+  try {
+    return new URL(url).host;
+  } catch {
+    return url;
+  }
+}
+
+/** A stylised browser-window mock-up of the product. */
+function ProjectPreview({ project }: { project: Project }) {
+  const visual = projectVisuals[project.id];
   const Icon = visual.icon;
 
   return (
     <div
-      className={`relative overflow-hidden rounded-xl border border-border bg-gradient-to-br ${visual.gradient} p-4`}
-      aria-label={`${name} stylized project preview`}
+      role="img"
+      aria-label={`${project.name} stylised product preview`}
+      className="relative overflow-hidden rounded-xl border border-border bg-background"
     >
-      <div className="flex items-center gap-1.5 border-b border-white/10 pb-3">
-        <span className="size-2 rounded-full bg-rose-400/80" />
-        <span className="size-2 rounded-full bg-amber-300/80" />
-        <span className="size-2 rounded-full bg-emerald-400/80" />
-        <span className="ml-auto font-mono text-[10px] text-muted-foreground">
-          {name.toLowerCase()}.app
+      <div className="flex items-center gap-1.5 border-b border-border bg-surface/80 px-3 py-2">
+        <span className="size-2 rounded-full bg-[#ff5f57]/80" />
+        <span className="size-2 rounded-full bg-[#febc2e]/80" />
+        <span className="size-2 rounded-full bg-[#28c840]/80" />
+        <span className="mx-auto truncate rounded-md bg-background/80 px-3 py-0.5 font-mono text-[10px] text-muted-foreground">
+          {hostOf(project.demoUrl)}
         </span>
       </div>
-      <div className="flex min-h-36 items-center gap-4 py-5">
-        <div className="flex size-14 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-background/70 text-primary shadow-lg">
-          <Icon aria-hidden="true" className="size-7" />
+
+      <div className={cn("relative grid h-44 grid-cols-[3.25rem_1fr] bg-linear-to-br", visual.tint)}>
+        <div className="flex flex-col items-center gap-2.5 border-r border-border/70 py-3">
+          <span
+            className={cn(
+              "flex size-7 items-center justify-center rounded-lg text-white shadow-md",
+              visual.accent,
+            )}
+          >
+            <Icon aria-hidden="true" className="size-3.5" />
+          </span>
+          <span className="h-1.5 w-6 rounded-full bg-foreground/15" />
+          <span className="h-1.5 w-6 rounded-full bg-foreground/10" />
+          <span className="h-1.5 w-6 rounded-full bg-foreground/10" />
         </div>
-        <div>
-          <p className="text-sm font-semibold text-foreground">{name}</p>
-          <p className="mt-1 text-xs leading-5 text-muted-foreground">
-            {visual.label}
-          </p>
-          <div className="mt-3 flex gap-1.5" aria-hidden="true">
-            <span className="h-1.5 w-12 rounded-full bg-primary/60" />
-            <span className="h-1.5 w-7 rounded-full bg-white/15" />
-            <span className="h-1.5 w-9 rounded-full bg-white/10" />
+        <div className="p-3.5">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-semibold text-foreground">{project.name}</span>
+            <span className={cn("h-4 w-12 rounded-full opacity-80", visual.accent)} />
+          </div>
+          <span className="mt-2 block h-1.5 w-2/3 rounded-full bg-foreground/10" />
+          <div className="mt-3.5 grid grid-cols-3 gap-2">
+            {[0, 1, 2].map((item) => (
+              <div
+                key={item}
+                className="rounded-lg border border-border/80 bg-surface/80 p-2 shadow-sm transition-transform duration-500 group-hover:-translate-y-0.5"
+                style={{ transitionDelay: `${item * 60}ms` }}
+              >
+                <span className={cn("block h-8 rounded-md opacity-25", visual.accent)} />
+                <span className="mt-1.5 block h-1 w-full rounded-full bg-foreground/15" />
+                <span className="mt-1 block h-1 w-2/3 rounded-full bg-foreground/10" />
+              </div>
+            ))}
           </div>
         </div>
       </div>
-      <div className="absolute -bottom-12 -right-8 size-36 rounded-full bg-violet/10 blur-2xl" />
     </div>
+  );
+}
+
+function CaseStudy({ project }: { project: Project }) {
+  return (
+    <Dialog>
+      <DialogTrigger
+        render={
+          <button
+            type="button"
+            className={buttonStyles("ghost", "sm", "px-3")}
+            aria-label={`Read the ${project.name} case study`}
+          >
+            Case study
+          </button>
+        }
+      />
+      <DialogContent className="max-h-[85svh] max-w-2xl overflow-y-auto border border-border bg-surface p-6 text-foreground shadow-2xl shadow-black/40 sm:max-w-2xl sm:p-8">
+        <DialogHeader>
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-brand">
+            {project.type}
+          </p>
+          <DialogTitle className="text-2xl font-semibold tracking-tight">
+            {project.name}
+          </DialogTitle>
+          <DialogDescription className="text-sm leading-6 text-muted-foreground">
+            {project.description}
+          </DialogDescription>
+        </DialogHeader>
+
+        <div className="mt-2">
+          <h4 className="text-sm font-semibold text-foreground">Key features</h4>
+          <ul className="mt-3 space-y-2.5">
+            {project.features.map((feature) => (
+              <li key={feature} className="flex gap-3 text-sm leading-6 text-muted-foreground">
+                <span className="mt-1 flex size-4 shrink-0 items-center justify-center rounded-full bg-brand/15 text-brand">
+                  <Check aria-hidden="true" className="size-2.5" />
+                </span>
+                {feature}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <Separator />
+
+        <div>
+          <h4 className="text-sm font-semibold text-foreground">Architecture</h4>
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">{project.architecture}</p>
+        </div>
+
+        <Separator />
+
+        <div>
+          <h4 className="text-sm font-semibold text-foreground">Tech stack</h4>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {project.stack.map((technology) => (
+              <li key={technology} className={chipStyles}>
+                {technology}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="mt-2 flex flex-wrap gap-3">
+          <a
+            href={project.demoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={buttonStyles("primary", "md")}
+          >
+            Live demo
+            <ArrowUpRight aria-hidden="true" />
+          </a>
+          <a
+            href={project.repositoryUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={buttonStyles("secondary", "md")}
+          >
+            <GithubMark className="size-4" />
+            Source code
+          </a>
+        </div>
+      </DialogContent>
+    </Dialog>
   );
 }
 
 export function Projects() {
   return (
-    <section
-      id="projects"
-      className="scroll-mt-24 border-t border-border/70 py-24 sm:py-28"
-    >
+    <section id="projects" className="scroll-mt-20 py-24 sm:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
-        <Reveal>
-          <SectionHeading
-            eyebrow={portfolio.sections.projects.eyebrow}
-            title={portfolio.sections.projects.title}
-            description={portfolio.sections.projects.description}
-          />
-        </Reveal>
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <Reveal>
+            <SectionHeading
+              index="03"
+              eyebrow={portfolio.sections.projects.eyebrow}
+              title={portfolio.sections.projects.title}
+              description={portfolio.sections.projects.description}
+            />
+          </Reveal>
+          <Reveal delay={0.06}>
+            <a
+              href={portfolio.socials.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonStyles("secondary", "md", "group")}
+            >
+              <GithubMark className="size-4" />
+              More on GitHub
+              <ArrowUpRight
+                aria-hidden="true"
+                className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              />
+            </a>
+          </Reveal>
+        </div>
 
-        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((project, index) => (
-            <Reveal key={project.id} delay={index * 0.07}>
-              <article className="flex h-full flex-col rounded-2xl border border-border bg-surface p-4 transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-indigo-950/15">
-                <ProjectPreview projectId={project.id} name={project.name} />
-                <div className="flex flex-1 flex-col p-2 pt-5">
-                  <p className="font-mono text-[11px] uppercase tracking-wide text-violet">
-                    {project.type}
-                  </p>
-                  <h3 className="mt-2 text-xl font-semibold text-foreground">
+            <Reveal key={project.id} delay={index * 0.07} className="h-full">
+              <article className={cn(cardStyles, cardHoverStyles, "group flex h-full flex-col p-4")}>
+                <ProjectPreview project={project} />
+
+                <div className="flex flex-1 flex-col px-2 pt-5">
+                  <div className="flex items-center justify-between gap-3">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-brand">
+                      {project.type}
+                    </p>
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-success/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-success">
+                      <span className="size-1.5 rounded-full bg-success" />
+                      Live
+                    </span>
+                  </div>
+                  <h3 className="mt-2 text-xl font-semibold tracking-tight text-foreground">
                     {project.name}
                   </h3>
-                  <p className="mt-3 flex-1 text-sm leading-6 text-muted-foreground">
+                  <p className="mt-2.5 text-sm leading-6 text-muted-foreground">
                     {project.summary}
                   </p>
-                  <ul className="mt-4 flex flex-wrap gap-2" aria-label="Technology stack">
-                    {project.stack.slice(0, 4).map((technology) => (
-                      <li
-                        key={technology}
-                        className="rounded-md bg-background px-2 py-1 font-mono text-[10px] text-muted-foreground"
-                      >
+
+                  <ul className="mt-4 space-y-2">
+                    {project.features.slice(0, 2).map((feature) => (
+                      <li key={feature} className="flex gap-2.5 text-[13px] leading-5 text-foreground/80">
+                        <Check aria-hidden="true" className="mt-0.5 size-3.5 shrink-0 text-brand-2" />
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Technology stack">
+                    {project.stack.map((technology) => (
+                      <li key={technology} className={cn(chipStyles, "px-2 py-0.5 text-[11px]")}>
                         {technology}
                       </li>
                     ))}
-                    {project.stack.length > 4 ? (
-                      <li className="rounded-md bg-background px-2 py-1 font-mono text-[10px] text-muted-foreground">
-                        +{project.stack.length - 4}
-                      </li>
-                    ) : null}
                   </ul>
 
-                  <div className="mt-5 flex items-center justify-between border-t border-border pt-4">
-                    <Dialog>
-                      <DialogTrigger className="inline-flex items-center gap-2 rounded-md text-sm font-medium text-foreground transition hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
-                        Details
-                        <Code2 aria-hidden="true" className="size-4" />
-                      </DialogTrigger>
-                      <DialogContent className="max-h-[85svh] max-w-2xl overflow-y-auto border border-border bg-surface p-6 text-foreground sm:p-8">
-                        <DialogHeader>
-                          <p className="font-mono text-xs uppercase tracking-[0.18em] text-violet">
-                            {project.type}
-                          </p>
-                          <DialogTitle className="text-2xl font-semibold">
-                            {project.name}
-                          </DialogTitle>
-                          <DialogDescription className="text-sm leading-6 text-muted-foreground">
-                            {project.description}
-                          </DialogDescription>
-                        </DialogHeader>
-
-                        <div className="mt-2">
-                          <h4 className="text-sm font-semibold text-foreground">
-                            Key features
-                          </h4>
-                          <ul className="mt-3 space-y-2">
-                            {project.features.map((feature) => (
-                              <li
-                                key={feature}
-                                className="flex gap-2 text-sm leading-6 text-muted-foreground"
-                              >
-                                <span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" />
-                                {feature}
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-
-                        <div>
-                          <h4 className="text-sm font-semibold text-foreground">
-                            Architecture
-                          </h4>
-                          <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                            {project.architecture}
-                          </p>
-                        </div>
-
-                        <div>
-                          <h4 className="text-sm font-semibold text-foreground">
-                            Tech stack
-                          </h4>
-                          <ul className="mt-3 flex flex-wrap gap-2">
-                            {project.stack.map((technology) => (
-                              <li
-                                key={technology}
-                                className="rounded-md border border-border bg-background px-2.5 py-1.5 font-mono text-xs text-muted-foreground"
-                              >
-                                {technology}
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-
-                        <div className="mt-2 flex flex-wrap gap-3">
-                          <a
-                            href={project.demoUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex h-10 items-center gap-2 rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground transition hover:bg-primary/85"
-                          >
-                            Live demo
-                            <ArrowUpRight aria-hidden="true" className="size-4" />
-                          </a>
-                          <a
-                            href={project.repositoryUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex h-10 items-center gap-2 rounded-full border border-border px-4 text-sm font-medium text-foreground transition hover:border-primary/50"
-                          >
-                            Repository
-                            <ArrowUpRight aria-hidden="true" className="size-4" />
-                          </a>
-                        </div>
-                      </DialogContent>
-                    </Dialog>
-
+                  <div className="mt-auto pt-6">
+                  <div className="flex items-center gap-2 border-t border-border pt-4">
                     <a
                       href={project.demoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Open ${project.name} live demo in a new tab`}
-                      className="inline-flex size-9 items-center justify-center rounded-full border border-border text-muted-foreground transition hover:border-primary/50 hover:text-foreground"
+                      className={buttonStyles("primary", "sm")}
                     >
-                      <ArrowUpRight aria-hidden="true" className="size-4" />
+                      Live demo
+                      <ArrowUpRight aria-hidden="true" className="size-3.5" />
                     </a>
+                    <a
+                      href={project.repositoryUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`View ${project.name} source code on GitHub`}
+                      className={buttonStyles(
+                        "secondary",
+                        "icon-sm",
+                        "text-muted-foreground hover:text-foreground",
+                      )}
+                    >
+                      <GithubMark className="size-4" />
+                    </a>
+                    <span className="ml-auto">
+                      <CaseStudy project={project} />
+                    </span>
+                  </div>
                   </div>
                 </div>
               </article>

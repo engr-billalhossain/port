@@ -1,133 +1,185 @@
-import { ArrowDownRight, ArrowUpRight, Mail } from "lucide-react";
 import Image from "next/image";
-import { portfolio } from "@/data/portfolio";
+import { ArrowRight, FileText, Mail, MapPin } from "lucide-react";
+import { education, portfolio, projects, skillGroups } from "@/data/portfolio";
 import { GithubMark, LinkedinMark } from "@/components/brand-icons";
 import { Reveal } from "@/components/reveal";
+import { buttonStyles } from "@/lib/styles";
+
+function ProfilePortrait() {
+  return (
+    <div className="relative mx-auto w-full max-w-[380px] lg:max-w-[430px]">
+      {/* Subtle studio shadow & soft rim glow behind the transparent portrait */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-6 top-10 bottom-4 -z-10 rounded-full bg-linear-to-b from-brand/22 via-brand-2/12 to-transparent blur-3xl dark:from-brand/24 dark:via-brand-2/14"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-10 bottom-1 -z-10 h-14 rounded-full bg-slate-900/20 blur-2xl dark:bg-black/75"
+      />
+
+      <div className="relative aspect-[4/5] w-full select-none [-webkit-mask-image:linear-gradient(to_bottom,#000_82%,transparent_100%)] [mask-image:linear-gradient(to_bottom,#000_82%,transparent_100%)]">
+        <Image
+          src={portfolio.profileImage ?? "/profile.png"}
+          alt={`${portfolio.name} — ${portfolio.headline}`}
+          fill
+          preload
+          sizes="(max-width: 1024px) 380px, 430px"
+          className="object-contain object-bottom drop-shadow-[0_18px_28px_rgba(15,23,42,0.22)] dark:drop-shadow-[0_18px_36px_rgba(59,130,246,0.16)]"
+        />
+      </div>
+    </div>
+  );
+}
 
 export function Hero() {
+  const totalSkills = skillGroups.reduce((count, group) => count + group.items.length, 0);
+  const certifications = education.filter((item) => item.kind === "certification").length;
+
+  const stats = [
+    { value: String(projects.length), label: "Live full-stack projects" },
+    { value: `${Math.floor(totalSkills / 5) * 5}+`, label: "Technologies & tools" },
+    { value: String(certifications), label: "Professional certifications" },
+    { value: "2027", label: "BSc CSE graduation" },
+  ];
+
+  const socialLinks = [
+    { label: "GitHub profile (opens in a new tab)", href: portfolio.socials.github, icon: GithubMark, external: true },
+    { label: "LinkedIn profile (opens in a new tab)", href: portfolio.socials.linkedin, icon: LinkedinMark, external: true },
+    { label: `Email ${portfolio.email}`, href: `mailto:${portfolio.email}`, icon: Mail, external: false },
+  ];
+
   return (
     <section
       id="home"
       aria-labelledby="hero-title"
-      className="relative isolate overflow-hidden"
+      className="relative isolate -mt-16 overflow-hidden pt-16"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-40 left-1/2 -z-10 h-[28rem] w-[42rem] -translate-x-1/2 rounded-full bg-primary/10 blur-[120px]"
-      />
-      <div className="mx-auto grid min-h-[calc(100svh-4rem)] max-w-6xl items-center gap-14 px-5 py-20 sm:px-6 md:grid-cols-[1.25fr_0.75fr] md:py-24">
+      <div className="mx-auto grid max-w-6xl items-center gap-16 px-5 pt-14 pb-16 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12 lg:pt-24 lg:pb-20">
         <Reveal>
-          <div className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-3.5 py-2 text-xs font-medium text-foreground sm:text-sm">
-            <span className="relative flex size-2">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60 motion-reduce:animate-none" />
-              <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
+          <p className="inline-flex items-center gap-2.5 rounded-full border border-border bg-surface/70 py-1.5 pr-4 pl-2 text-xs font-medium text-foreground shadow-sm backdrop-blur sm:text-sm">
+            <span className="relative flex size-5 items-center justify-center rounded-full bg-success/15">
+              <span className="absolute inline-flex size-2.5 animate-ping rounded-full bg-success opacity-60 motion-reduce:animate-none" />
+              <span className="relative inline-flex size-2 rounded-full bg-success" />
             </span>
             {portfolio.availableFor}
-          </div>
+          </p>
 
           <p className="mt-8 font-mono text-sm text-muted-foreground">
-            Hello, I&apos;m {portfolio.name}
+            Hi, I&apos;m <span className="font-semibold text-foreground">{portfolio.name}</span>{" "}
+            <span className="text-brand">/</span> {portfolio.role}
           </p>
           <h1
             id="hero-title"
-            className="mt-4 max-w-3xl text-4xl font-semibold leading-[1.12] tracking-tight text-foreground sm:text-5xl lg:text-6xl"
+            className="mt-4 max-w-3xl text-4xl font-semibold leading-[1.08] tracking-tight text-balance text-foreground sm:text-5xl lg:text-[3.6rem]"
           >
             {portfolio.hero.lead}{" "}
-            <span className="bg-gradient-to-r from-primary to-violet bg-clip-text text-transparent">
-              {portfolio.hero.highlight}
-            </span>
+            <span className="text-gradient">{portfolio.hero.highlight}</span>
           </h1>
-          <p className="mt-6 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
-            {portfolio.hero.valueLines[0]} {portfolio.hero.valueLines[1]}
+          <p className="mt-6 max-w-2xl text-base leading-7 text-pretty text-muted-foreground sm:text-lg sm:leading-8">
+            {portfolio.hero.intro}
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a
-              href="#projects"
-              className="inline-flex h-12 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition hover:-translate-y-0.5 hover:bg-primary/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-            >
-              View Projects
-              <ArrowDownRight aria-hidden="true" className="size-4" />
+          <div className="mt-9 flex flex-wrap gap-3">
+            <a href="#projects" className={buttonStyles("primary", "lg", "group")}>
+              View my work
+              <ArrowRight
+                aria-hidden="true"
+                className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+              />
             </a>
             <a
               href={portfolio.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-12 items-center gap-2 rounded-full border border-border bg-surface px-5 text-sm font-semibold text-foreground transition hover:-translate-y-0.5 hover:border-primary/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className={buttonStyles("secondary", "lg")}
             >
-              View Resume
-              <ArrowUpRight aria-hidden="true" className="size-4" />
+              <FileText aria-hidden="true" className="size-4" />
+              Resume
+            </a>
+            <a href="#contact" className={buttonStyles("ghost", "lg", "hidden sm:inline-flex")}>
+              Get in touch
             </a>
           </div>
 
-          <div className="mt-9 flex items-center gap-3">
-            <span className="mr-1 text-xs text-muted-foreground">Find me on</span>
-            <a
-              href={portfolio.socials.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub profile (opens in a new tab)"
-              className="inline-flex size-10 items-center justify-center rounded-full border border-border bg-surface text-muted-foreground transition hover:border-primary/50 hover:text-foreground"
-            >
-              <GithubMark className="size-4" />
-            </a>
-            <a
-              href={portfolio.socials.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn profile (opens in a new tab)"
-              className="inline-flex size-10 items-center justify-center rounded-full border border-border bg-surface text-muted-foreground transition hover:border-primary/50 hover:text-foreground"
-            >
-              <LinkedinMark className="size-4" />
-            </a>
-            <a
-              href={`mailto:${portfolio.email}`}
-              aria-label={`Email ${portfolio.email}`}
-              className="inline-flex size-10 items-center justify-center rounded-full border border-border bg-surface text-muted-foreground transition hover:border-primary/50 hover:text-foreground"
-            >
-              <Mail aria-hidden="true" className="size-4" />
-            </a>
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.12} className="mx-auto w-full max-w-sm">
-          <div className="relative rounded-[2rem] border border-border bg-surface p-3 shadow-2xl shadow-indigo-950/30">
-            <div className="absolute -right-5 -top-5 size-24 rounded-full bg-violet/20 blur-2xl" />
-            <div className="relative flex aspect-[4/5] flex-col items-center justify-center overflow-hidden rounded-[1.5rem] border border-white/5 bg-gradient-to-br from-indigo-500/20 via-surface to-violet/20">
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.12)_1px,transparent_0)] bg-[size:24px_24px] opacity-40"
-              />
-              <div className="relative flex size-36 items-center justify-center rounded-full border border-white/15 bg-gradient-to-br from-primary/30 to-violet/30 shadow-xl shadow-indigo-950/40">
-                {portfolio.profileImage ? (
-                  <Image
-                    src={portfolio.profileImage}
-                    alt={`${portfolio.name} profile`}
-                    fill
-                    sizes="144px"
-                    className="rounded-full object-cover"
-                  />
-                ) : (
-                  <span className="bg-gradient-to-br from-white to-indigo-200 bg-clip-text text-5xl font-semibold tracking-tight text-transparent">
-                    BH
-                  </span>
-                )}
-              </div>
-              <p className="relative mt-7 text-sm font-medium text-foreground">
-                {portfolio.name}
-              </p>
-              <p className="relative mt-1 text-xs text-muted-foreground">
-                {portfolio.profileImage ? portfolio.headline : "Profile photo placeholder"}
-              </p>
-              <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between rounded-xl border border-border bg-background/75 px-4 py-3 backdrop-blur">
-                <span className="text-xs text-muted-foreground">Based in</span>
-                <span className="text-xs font-medium text-foreground">
-                  {portfolio.location}
-                </span>
-              </div>
+          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <div className="flex items-center gap-2">
+              {socialLinks.map((link) => {
+                const Icon = link.icon;
+                return (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    aria-label={link.label}
+                    target={link.external ? "_blank" : undefined}
+                    rel={link.external ? "noopener noreferrer" : undefined}
+                    className={buttonStyles(
+                      "secondary",
+                      "icon",
+                      "text-muted-foreground hover:text-foreground",
+                    )}
+                  >
+                    <Icon aria-hidden="true" className="size-4" />
+                  </a>
+                );
+              })}
             </div>
+            <span aria-hidden="true" className="hidden h-6 w-px bg-border sm:block" />
+            <p className="inline-flex items-center gap-2 text-sm text-muted-foreground">
+              <MapPin aria-hidden="true" className="size-4 text-brand" />
+              {portfolio.location}
+              <span className="text-muted-foreground/60">· {portfolio.timezone}</span>
+            </p>
           </div>
         </Reveal>
+
+        <Reveal delay={0.12} className="mx-auto w-full max-w-md lg:max-w-none">
+          <ProfilePortrait />
+        </Reveal>
+      </div>
+
+      <div className="mx-auto max-w-6xl px-5 pb-6 sm:px-6">
+        <Reveal delay={0.18}>
+          <dl className="grid grid-cols-2 overflow-hidden rounded-2xl border border-border bg-surface/70 backdrop-blur lg:grid-cols-4">
+            {stats.map((stat, index) => (
+              <div
+                key={stat.label}
+                className={[
+                  "px-5 py-6 sm:px-7",
+                  index % 2 === 1 ? "border-l border-border" : "",
+                  index >= 2 ? "border-t border-border lg:border-t-0" : "",
+                  index === 2 ? "lg:border-l" : "",
+                ].join(" ")}
+              >
+                <dt className="text-xs text-muted-foreground sm:text-sm">{stat.label}</dt>
+                <dd className="mt-1.5 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+                  {stat.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
+      </div>
+
+      <div className="mx-auto max-w-6xl px-5 pt-6 pb-16 sm:px-6 lg:pb-20">
+        <div className="marquee-group flex items-center gap-6">
+          <p className="hidden shrink-0 font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground sm:block">
+            Core stack
+          </p>
+          <div className="edge-fade relative flex-1 overflow-hidden">
+            <ul className="animate-marquee flex w-max gap-3" aria-label="Core technology stack">
+              {[...portfolio.coreStack, ...portfolio.coreStack].map((tech, index) => (
+                <li
+                  key={`${tech}-${index}`}
+                  aria-hidden={index >= portfolio.coreStack.length ? true : undefined}
+                  className="rounded-full border border-border bg-surface/70 px-4 py-1.5 text-sm font-medium text-muted-foreground"
+                >
+                  {tech}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
   );

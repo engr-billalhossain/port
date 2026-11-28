@@ -3,40 +3,48 @@
 import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import {
-  ArrowUpRight,
-  Check,
-  Copy,
-  Mail,
-  MapPin,
-  Send,
-} from "lucide-react";
+import { ArrowUpRight, Check, Copy, Mail, MapPin, Send } from "lucide-react";
 import { toast } from "sonner";
 import { portfolio } from "@/data/portfolio";
 import { GithubMark, LinkedinMark } from "@/components/brand-icons";
 import { contactFormSchema } from "@/lib/contact-schema";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { buttonStyles, cardStyles } from "@/lib/styles";
+import { cn } from "@/lib/utils";
 import type { z } from "zod";
 
 type ContactFormValues = z.infer<typeof contactFormSchema>;
 
-const contactCards = [
-  {
-    label: "GitHub",
-    value: "Explore my code",
-    href: portfolio.socials.github,
-    icon: GithubMark,
-    external: true,
-  },
+const fieldStyles =
+  "mt-2 h-11 rounded-xl border-border bg-background/70 px-3.5 text-sm transition-colors focus-visible:border-brand/60";
+
+const socialCards = [
   {
     label: "LinkedIn",
     value: "Connect professionally",
     href: portfolio.socials.linkedin,
     icon: LinkedinMark,
-    external: true,
+  },
+  {
+    label: "GitHub",
+    value: "Explore my code",
+    href: portfolio.socials.github,
+    icon: GithubMark,
   },
 ] as const;
+
+function FieldError({ id, message }: { id: string; message?: string }) {
+  if (!message) return null;
+  return (
+    <p id={id} className="mt-1.5 text-xs text-destructive">
+      {message}
+    </p>
+  );
+}
 
 function ContactForm() {
   const {
@@ -75,104 +83,82 @@ function ContactForm() {
   }
 
   return (
-    <form
-      onSubmit={handleSubmit(onSubmit)}
-      className="rounded-2xl border border-border bg-surface p-5 sm:p-7"
-      noValidate
-    >
-      <div className="grid gap-5 sm:grid-cols-2">
+    <form onSubmit={handleSubmit(onSubmit)} noValidate className={cn(cardStyles, "p-6 sm:p-8")}>
+      <h3 className="text-lg font-semibold text-foreground">Send a message</h3>
+      <p className="mt-1 text-sm text-muted-foreground">
+        Tell me about the role or project — I&apos;ll get back to you soon.
+      </p>
+
+      <div className="mt-6 grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="contact-name" className="text-sm font-medium text-foreground">
-            Name
-          </label>
-          <input
+          <Label htmlFor="contact-name">Name</Label>
+          <Input
             id="contact-name"
             autoComplete="name"
             {...register("name")}
             aria-invalid={Boolean(errors.name)}
             aria-describedby={errors.name ? "contact-name-error" : undefined}
-            className="mt-2 h-11 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground/70 focus:border-primary focus:ring-2 focus:ring-primary/20"
+            className={fieldStyles}
             placeholder="Your name"
           />
-          {errors.name ? (
-            <p id="contact-name-error" className="mt-1.5 text-xs text-destructive">
-              {errors.name.message}
-            </p>
-          ) : null}
+          <FieldError id="contact-name-error" message={errors.name?.message} />
         </div>
         <div>
-          <label htmlFor="contact-email" className="text-sm font-medium text-foreground">
-            Email
-          </label>
-          <input
+          <Label htmlFor="contact-email">Email</Label>
+          <Input
             id="contact-email"
             type="email"
             autoComplete="email"
             {...register("email")}
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? "contact-email-error" : undefined}
-            className="mt-2 h-11 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground/70 focus:border-primary focus:ring-2 focus:ring-primary/20"
-            placeholder="you@example.com"
+            className={fieldStyles}
+            placeholder="you@company.com"
           />
-          {errors.email ? (
-            <p id="contact-email-error" className="mt-1.5 text-xs text-destructive">
-              {errors.email.message}
-            </p>
-          ) : null}
+          <FieldError id="contact-email-error" message={errors.email?.message} />
         </div>
       </div>
 
       <div className="mt-5">
-        <label htmlFor="contact-subject" className="text-sm font-medium text-foreground">
-          Subject
-        </label>
-        <input
+        <Label htmlFor="contact-subject">Subject</Label>
+        <Input
           id="contact-subject"
           {...register("subject")}
           aria-invalid={Boolean(errors.subject)}
           aria-describedby={errors.subject ? "contact-subject-error" : undefined}
-          className="mt-2 h-11 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground/70 focus:border-primary focus:ring-2 focus:ring-primary/20"
-          placeholder="What would you like to discuss?"
+          className={fieldStyles}
+          placeholder="Internship opportunity, collaboration…"
         />
-        {errors.subject ? (
-          <p id="contact-subject-error" className="mt-1.5 text-xs text-destructive">
-            {errors.subject.message}
-          </p>
-        ) : null}
+        <FieldError id="contact-subject-error" message={errors.subject?.message} />
       </div>
 
       <div className="mt-5">
-        <label htmlFor="contact-message" className="text-sm font-medium text-foreground">
-          Message
-        </label>
-        <textarea
+        <Label htmlFor="contact-message">Message</Label>
+        <Textarea
           id="contact-message"
           rows={5}
           {...register("message")}
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? "contact-message-error" : undefined}
-          className="mt-2 w-full resize-y rounded-lg border border-border bg-background px-3 py-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground/70 focus:border-primary focus:ring-2 focus:ring-primary/20"
-          placeholder="Share a little context..."
+          className={cn(fieldStyles, "h-auto min-h-32 resize-y py-3")}
+          placeholder="Share a little context…"
         />
-        {errors.message ? (
-          <p id="contact-message-error" className="mt-1.5 text-xs text-destructive">
-            {errors.message.message}
-          </p>
-        ) : null}
+        <FieldError id="contact-message-error" message={errors.message?.message} />
       </div>
 
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        className="mt-6 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition hover:bg-primary/85 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
-      >
-        {isSubmitting ? "Sending..." : "Send message"}
-        <Send aria-hidden="true" className="size-4" />
-      </button>
-      <p className="mt-3 text-xs leading-5 text-muted-foreground">
-        The form sends your message securely through the configured email
-        service. Your email address is used only to reply.
-      </p>
+      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-xs leading-5 text-muted-foreground">
+          Your email is used only to reply to you.
+        </p>
+        <button
+          type="submit"
+          disabled={isSubmitting}
+          className={buttonStyles("primary", "lg", "w-full sm:w-auto")}
+        >
+          {isSubmitting ? "Sending…" : "Send message"}
+          <Send aria-hidden="true" className="size-4" />
+        </button>
+      </div>
     </form>
   );
 }
@@ -193,102 +179,88 @@ export function Contact() {
   }
 
   return (
-    <section
-      id="contact"
-      className="scroll-mt-24 border-t border-border/70 py-24 sm:py-28"
-    >
+    <section id="contact" className="relative isolate scroll-mt-20 overflow-hidden py-24 sm:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <Reveal>
           <SectionHeading
+            index="05"
             eyebrow={portfolio.sections.contact.eyebrow}
             title={portfolio.sections.contact.title}
             description={portfolio.sections.contact.description}
           />
         </Reveal>
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
-          <Reveal>
-            <div>
-              <h3 className="text-lg font-semibold text-foreground">
-                Let&apos;s connect
-              </h3>
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                Choose a channel that works for you. Click the email card to
-                copy my address.
+        <div className="mt-12 grid gap-6 lg:grid-cols-[0.85fr_1.15fr]">
+          <Reveal className="flex flex-col gap-4">
+            <div className="relative overflow-hidden rounded-2xl border border-brand/25 bg-linear-to-br from-brand/12 via-surface to-brand-2/10 p-6 sm:p-7">
+              <span className="flex size-11 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-lg shadow-primary/25">
+                <Mail aria-hidden="true" className="size-5" />
+              </span>
+              <p className="mt-5 text-sm text-muted-foreground">The fastest way to reach me</p>
+              <p className="mt-1 text-base font-semibold break-all text-foreground sm:text-lg">
+                {portfolio.email}
               </p>
-
-              <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+              <div className="mt-6 flex flex-wrap gap-2">
+                <a href={`mailto:${portfolio.email}`} className={buttonStyles("primary", "md")}>
+                  Email me
+                  <ArrowUpRight aria-hidden="true" />
+                </a>
                 <button
                   type="button"
                   onClick={copyEmail}
-                  className="group flex items-center gap-4 rounded-xl border border-border bg-surface p-4 text-left transition hover:border-primary/50"
+                  className={buttonStyles("secondary", "md")}
                   aria-label={`Copy ${portfolio.email} to clipboard`}
                 >
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                    <Mail aria-hidden="true" className="size-4" />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-xs text-muted-foreground">
-                      Email
-                    </span>
-                    <span className="mt-1 block truncate text-sm font-medium text-foreground">
-                      {portfolio.email}
-                    </span>
-                  </span>
                   {copied ? (
-                    <Check aria-hidden="true" className="size-4 text-emerald-400" />
+                    <Check aria-hidden="true" className="size-4 text-success" />
                   ) : (
-                    <Copy
-                      aria-hidden="true"
-                      className="size-4 text-muted-foreground transition group-hover:text-foreground"
-                    />
+                    <Copy aria-hidden="true" className="size-4" />
                   )}
+                  {copied ? "Copied" : "Copy"}
                 </button>
-
-                {contactCards.map((card) => {
-                  const Icon = card.icon;
-
-                  return (
-                    <a
-                      key={card.label}
-                      href={card.href}
-                      target={card.external ? "_blank" : undefined}
-                      rel={card.external ? "noopener noreferrer" : undefined}
-                      className="group flex items-center gap-4 rounded-xl border border-border bg-surface p-4 transition hover:border-primary/50"
-                    >
-                      <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                        <Icon aria-hidden="true" className="size-4" />
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="block text-xs text-muted-foreground">
-                          {card.label}
-                        </span>
-                        <span className="mt-1 block text-sm font-medium text-foreground">
-                          {card.value}
-                        </span>
-                      </span>
-                      <ArrowUpRight
-                        aria-hidden="true"
-                        className="size-4 text-muted-foreground transition group-hover:text-foreground"
-                      />
-                    </a>
-                  );
-                })}
-
-                <div className="flex items-center gap-4 rounded-xl border border-border bg-surface p-4 sm:col-span-2 lg:col-span-1">
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                    <MapPin aria-hidden="true" className="size-4" />
-                  </span>
-                  <span>
-                    <span className="block text-xs text-muted-foreground">
-                      Location
-                    </span>
-                    <span className="mt-1 block text-sm font-medium text-foreground">
-                      {portfolio.location}
-                    </span>
-                  </span>
-                </div>
               </div>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+              {socialCards.map((card) => {
+                const Icon = card.icon;
+                return (
+                  <a
+                    key={card.label}
+                    href={card.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={cn(
+                      cardStyles,
+                      "group flex items-center gap-4 p-4 transition duration-300 hover:-translate-y-0.5 hover:border-brand/40",
+                    )}
+                  >
+                    <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand">
+                      <Icon aria-hidden="true" className="size-4" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-semibold text-foreground">{card.label}</span>
+                      <span className="block text-xs text-muted-foreground">{card.value}</span>
+                    </span>
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="size-4 text-muted-foreground transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground"
+                    />
+                  </a>
+                );
+              })}
+            </div>
+
+            <div className={cn(cardStyles, "flex items-center gap-4 p-4")}>
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-2/10 text-brand-2">
+                <MapPin aria-hidden="true" className="size-4" />
+              </span>
+              <span>
+                <span className="block text-sm font-semibold text-foreground">{portfolio.location}</span>
+                <span className="block text-xs text-muted-foreground">
+                  {portfolio.timezone} · Bangladesh Standard Time
+                </span>
+              </span>
             </div>
           </Reveal>
 
