@@ -1,7 +1,6 @@
-import { Layers3, Lightbulb, ShieldCheck, Sparkles } from "lucide-react";
+import { CircleCheck, Layers3, Lightbulb, Mail, MapPin, ShieldCheck, Sparkles } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
 import { Reveal } from "@/components/reveal";
-import { SectionHeading } from "@/components/section-heading";
 import { cardHoverStyles, cardStyles } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 
@@ -20,29 +19,62 @@ export function About() {
       <div className="mx-auto grid max-w-6xl gap-14 px-5 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
         <div>
           <Reveal>
-            About me
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+                About me
+              </h2>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-success/30 bg-success/10 px-3 py-1 text-xs font-medium text-success">
+                <CircleCheck aria-hidden="true" className="size-3.5" />
+                Available for work
+              </span>
+            </div>
+
           </Reveal>
+
           <Reveal delay={0.06}>
-            <div className="mt-7 space-y-5 text-base leading-8 text-pretty text-muted-foreground sm:text-[17px]">
-              {portfolio.about.paragraphs.map((paragraph) => (
-                <p key={paragraph.slice(0, 24)}>{paragraph}</p>
-              ))}
+            <div className="mt-7 space-y-5 text-[15.5px] leading-7 text-pretty text-muted-foreground sm:text-base sm:leading-8">
+              <p>
+                I&apos;m a{" "}
+                <strong className="font-semibold text-foreground">
+                  Computer Science &amp; Engineering
+                </strong>{" "}
+                student at{" "}
+                <a
+                  href="https://www.aiub.edu/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-foreground underline decoration-foreground/40 underline-offset-4 transition-colors hover:text-brand hover:decoration-brand"
+                >
+                  American International University-Bangladesh (AIUB)
+                </a>
+                , majoring in{" "}
+                <strong className="font-semibold text-foreground">Software Engineering</strong>,
+                passionate about building reliable web products and owning features from clean
+                interfaces to scalable backend systems.
+              </p>
+              <p>
+                My work spans full-stack web development with{" "}
+                <strong className="font-semibold text-foreground">
+                  Next.js, React, TypeScript &amp; Node.js
+                </strong>
+                , alongside backend APIs and data design using{" "}
+                <strong className="font-semibold text-foreground">
+                  Express.js, .NET, PostgreSQL &amp; MongoDB
+                </strong>
+                . I take pride in writing clean, maintainable code and approaching every problem
+                with curiosity and precision.
+              </p>
+              <p>
+                With a strong foundation in{" "}
+                <strong className="font-semibold text-foreground">
+                  Software Quality Testing
+                </strong>{" "}
+                and structured problem solving, I think carefully about edge cases, requirements,
+                and code reviews from the very first commit.
+              </p>
             </div>
           </Reveal>
 
-          <Reveal delay={0.1}>
-            <div className="mt-8 flex gap-4 rounded-2xl border border-brand/20 bg-brand/5 p-5">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand">
-                <Sparkles aria-hidden="true" className="size-4" />
-              </span>
-              <div>
-                <p className="text-sm font-semibold text-foreground">What I&apos;m looking for</p>
-                <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
-                  {portfolio.about.lookingFor}
-                </p>
-              </div>
-            </div>
-          </Reveal>
 
           <Reveal delay={0.14}>
             <dl className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2">
