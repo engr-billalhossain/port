@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ArrowRight, FileText, Mail, MapPin } from "lucide-react";
-import { education, portfolio, projects, skillGroups } from "@/data/portfolio";
+import { certifications, portfolio, projects, skillGroups } from "@/data/portfolio";
 import { GithubMark, LinkedinMark } from "@/components/brand-icons";
 import { Reveal } from "@/components/reveal";
 import { buttonStyles } from "@/lib/styles";
@@ -33,12 +33,11 @@ function ProfilePortrait() {
 
 export function Hero() {
   const totalSkills = skillGroups.reduce((count, group) => count + group.items.length, 0);
-  const certifications = education.filter((item) => item.kind === "certification").length;
 
   const stats = [
     { value: String(projects.length), label: "Live full-stack projects" },
     { value: `${Math.floor(totalSkills / 5) * 5}+`, label: "Technologies & tools" },
-    { value: String(certifications), label: "Professional certifications" },
+    { value: String(certifications.length), label: "Professional certifications" },
     { value: "2027", label: "BSc CSE graduation" },
   ];
 

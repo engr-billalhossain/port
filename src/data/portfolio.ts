@@ -26,11 +26,25 @@ export type Project = {
 };
 
 export type EducationItem = {
+  level: string;
+  name: string;
+  organization: string;
+  location: string;
+  result: string;
+  detail?: string;
+  coursework?: string[];
+  period: string;
+  kind: "degree" | "certification";
+};
+
+export type CertificationItem = {
   name: string;
   organization: string;
   detail: string;
-  period: string;
-  kind: "degree" | "certification";
+  topics: string[];
+  status: string;
+  certificateImage?: string;
+  credentialUrl?: string;
 };
 
 // Edit profile details and links here; components consume this data directly.
@@ -146,9 +160,7 @@ export const portfolio = {
     },
     education: {
       eyebrow: "Education",
-      title: "A strong engineering foundation.",
-      description:
-        "Formal study and focused, project-based training that shape how I approach software.",
+      title: "Education"
     },
     contact: {
       eyebrow: "Contact",
@@ -368,27 +380,61 @@ export const projects: Project[] = [
 // Add real dates or certificate URLs when available; none are assumed here.
 export const education: EducationItem[] = [
   {
+    level: "Undergraduate",
     name: "BSc in Computer Science & Engineering",
     organization: "American International University-Bangladesh (AIUB)",
-    detail:
-      "Major in Software Engineering — coursework in data structures & algorithms, OOP, databases, software quality testing and software project management.",
+    location: "Dhaka, Bangladesh",
+    result: "CGPA 3.15 / 4.00",
+    detail: "Major in Software Engineering",
+    coursework: [
+      "Data Structures & Algorithms",
+      "OOP",
+      "Database Systems",
+      "Software Engineering",
+      "Software Quality Testing",
+      "Web Technologies",
+    ],
     period: "Expected Jan 2027",
     kind: "degree",
   },
   {
+    level: "Higher Secondary",
+    name: "Higher Secondary Certificate (HSC)",
+    organization: "Govt. Shah Sultan College",
+    location: "Bogura, Bangladesh",
+    result: "GPA 5.00 / 5.00",
+    detail: "Science Division",
+    period: "2019 – 2021",
+    kind: "degree",
+  },
+  {
+    level: "Secondary",
+    name: "Secondary School Certificate (SSC)",
+    organization: "Collectorate Public School and College",
+    location: "Bogura, Bangladesh",
+    result: "GPA 4.83 / 5.00",
+    detail: "Science Division",
+    period: "2017 – 2019",
+    kind: "degree",
+  },
+];
+
+export const certifications: CertificationItem[] = [
+  {
     name: "Complete Web Development",
     organization: "Programming Hero",
     detail:
-      "Intensive, project-based training in modern full-stack JavaScript development — React, Next.js, Node.js, Express and MongoDB.",
-    period: "Certified",
-    kind: "certification",
+      "Intensive, project-based training in modern full-stack web engineering — building responsive interfaces, REST APIs, authentication, and deployed web apps.",
+    topics: ["React & Next.js", "Node.js & Express", "MongoDB"],
+    status: "Certified",
   },
   {
-    name: "Programming & Problem Solving",
+    name: "Data Structures & Algorithms",
     organization: "Phitron",
     detail:
-      "Structured training in C/C++, data structures, algorithms and competitive problem solving.",
-    period: "Certified",
-    kind: "certification",
+      "Awarded Certificate of Recognition for outstanding result in Data Structures & Algorithms — covering C/C++, DSA, OOP, and algorithmic problem solving.",
+    topics: ["C / C++", "Data Structures", "Algorithms"],
+    status: "2026 · Certified",
+    certificateImage: "/phitron/phitron.png",
   },
 ];
