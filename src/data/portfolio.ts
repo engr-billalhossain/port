@@ -66,6 +66,7 @@ export const portfolio = {
   socials: {
     github: "https://github.com/engr-billalhossain",
     linkedin: "https://www.linkedin.com/in/engr-billalhossain/",
+    facebook: "https://www.facebook.com/ibillalhossain",
   },
   seoDescription:
     "Billal Hossain — Software Engineer and Full-Stack Web Developer from Dhaka, Bangladesh. Building fast, accessible web products with Next.js, TypeScript, Node.js, PostgreSQL and MongoDB. Open to software engineering internships.",
