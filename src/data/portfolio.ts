@@ -161,7 +161,9 @@ export const portfolio = {
     },
     education: {
       eyebrow: "Education",
-      title: "Education"
+      title: "Education",
+      description:
+        "My academic background and professional certifications in computer science and software engineering.",
     },
     contact: {
       eyebrow: "Contact",
