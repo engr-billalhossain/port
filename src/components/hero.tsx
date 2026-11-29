@@ -4,6 +4,88 @@ import { certifications, portfolio, projects, skillGroups } from "@/data/portfol
 import { GithubMark, LinkedinMark } from "@/components/brand-icons";
 import { Reveal } from "@/components/reveal";
 import { buttonStyles } from "@/lib/styles";
+import { cn } from "@/lib/utils";
+
+/**
+ * Per-skill colour palette for the core-stack marquee.
+ * Each key uses its official brand colour for text, border, and background tint.
+ * Format: { text, border, bg } — Tailwind classes for dark + light.
+ */
+const coreStackColors: Record<
+  (typeof portfolio.coreStack)[number],
+  { text: string; border: string; bg: string }
+> = {
+  "Next.js": {
+    text: "text-white dark:text-white",
+    border: "border-zinc-700 dark:border-zinc-500/40",
+    bg: "bg-zinc-900/10 dark:bg-white/5",
+  },
+  React: {
+    text: "text-sky-600 dark:text-sky-400",
+    border: "border-sky-300/50 dark:border-sky-500/35",
+    bg: "bg-sky-500/8 dark:bg-sky-400/8",
+  },
+  TypeScript: {
+    text: "text-blue-600 dark:text-blue-400",
+    border: "border-blue-300/50 dark:border-blue-500/35",
+    bg: "bg-blue-500/8 dark:bg-blue-400/8",
+  },
+  "Node.js": {
+    text: "text-green-600 dark:text-green-400",
+    border: "border-green-300/50 dark:border-green-500/35",
+    bg: "bg-green-500/8 dark:bg-green-400/8",
+  },
+  "Express.js": {
+    text: "text-gray-700 dark:text-gray-300",
+    border: "border-gray-400/40 dark:border-gray-500/35",
+    bg: "bg-gray-500/8 dark:bg-gray-400/6",
+  },
+  ".NET": {
+    text: "text-violet-600 dark:text-violet-400",
+    border: "border-violet-300/50 dark:border-violet-500/35",
+    bg: "bg-violet-500/8 dark:bg-violet-400/8",
+  },
+  PostgreSQL: {
+    text: "text-indigo-600 dark:text-indigo-400",
+    border: "border-indigo-300/50 dark:border-indigo-500/35",
+    bg: "bg-indigo-500/8 dark:bg-indigo-400/8",
+  },
+  MongoDB: {
+    text: "text-emerald-600 dark:text-emerald-400",
+    border: "border-emerald-300/50 dark:border-emerald-500/35",
+    bg: "bg-emerald-500/8 dark:bg-emerald-400/8",
+  },
+  "Tailwind CSS": {
+    text: "text-cyan-600 dark:text-cyan-400",
+    border: "border-cyan-300/50 dark:border-cyan-500/35",
+    bg: "bg-cyan-500/8 dark:bg-cyan-400/8",
+  },
+  Stripe: {
+    text: "text-purple-600 dark:text-purple-400",
+    border: "border-purple-300/50 dark:border-purple-500/35",
+    bg: "bg-purple-500/8 dark:bg-purple-400/8",
+  },
+  BetterAuth: {
+    text: "text-orange-600 dark:text-orange-400",
+    border: "border-orange-300/50 dark:border-orange-500/35",
+    bg: "bg-orange-500/8 dark:bg-orange-400/8",
+  },
+  JWT: {
+    text: "text-rose-600 dark:text-rose-400",
+    border: "border-rose-300/50 dark:border-rose-500/35",
+    bg: "bg-rose-500/8 dark:bg-rose-400/8",
+  },
+  Git: {
+    text: "text-red-600 dark:text-red-400",
+    border: "border-red-300/50 dark:border-red-500/35",
+    bg: "bg-red-500/8 dark:bg-red-400/8",
+  },
+  Vercel: {
+    text: "text-zinc-700 dark:text-zinc-200",
+    border: "border-zinc-400/40 dark:border-zinc-500/35",
+    bg: "bg-zinc-500/8 dark:bg-zinc-300/6",
+  },
+};
 
 function ProfilePortrait() {
   return (
@@ -165,15 +247,23 @@ export function Hero() {
           </p>
           <div className="edge-fade relative flex-1 overflow-hidden">
             <ul className="animate-marquee flex w-max gap-3" aria-label="Core technology stack">
-              {[...portfolio.coreStack, ...portfolio.coreStack].map((tech, index) => (
-                <li
-                  key={`${tech}-${index}`}
-                  aria-hidden={index >= portfolio.coreStack.length ? true : undefined}
-                  className="rounded-full border border-border bg-surface/70 px-4 py-1.5 text-sm font-medium text-muted-foreground"
-                >
-                  {tech}
-                </li>
-              ))}
+              {[...portfolio.coreStack, ...portfolio.coreStack].map((tech, index) => {
+                const colors = coreStackColors[tech];
+                return (
+                  <li
+                    key={`${tech}-${index}`}
+                    aria-hidden={index >= portfolio.coreStack.length ? true : undefined}
+                    className={cn(
+                      "rounded-full border px-4 py-1.5 text-sm font-medium transition-colors duration-200",
+                      colors.border,
+                      colors.bg,
+                      colors.text,
+                    )}
+                  >
+                    {tech}
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </div>

@@ -113,7 +113,7 @@ export const portfolio = {
     "JWT",
     "Git",
     "Vercel",
-  ],
+  ] as const,
   about: {
     eyebrow: "About me",
     title: "Engineering with the whole product in mind.",
