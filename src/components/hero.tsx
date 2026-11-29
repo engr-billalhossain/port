@@ -6,11 +6,6 @@ import { Reveal } from "@/components/reveal";
 import { buttonStyles } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 
-/**
- * Per-skill colour palette for the core-stack marquee.
- * Each key uses its official brand colour for text, border, and background tint.
- * Format: { text, border, bg } — Tailwind classes for dark + light.
- */
 const coreStackColors: Record<
   (typeof portfolio.coreStack)[number],
   { text: string; border: string; bg: string }
@@ -99,7 +94,7 @@ function ProfilePortrait() {
         className="pointer-events-none absolute inset-x-10 bottom-1 -z-10 h-14 rounded-full bg-slate-900/20 blur-2xl dark:bg-black/75"
       />
 
-      <div className="relative aspect-[4/5] w-full select-none [-webkit-mask-image:linear-gradient(to_bottom,#000_82%,transparent_100%)] [mask-image:linear-gradient(to_bottom,#000_82%,transparent_100%)]">
+      <div className="relative aspect-[4/5.4] w-full select-none [-webkit-mask-image:linear-gradient(to_bottom,#000_82%,transparent_100%)] [mask-image:linear-gradient(to_bottom,#000_82%,transparent_100%)]">
         <Image
           src={portfolio.profileImage ?? "/profile.png"}
           alt={`${portfolio.name} — ${portfolio.headline}`}
@@ -133,18 +128,11 @@ export function Hero() {
     <section
       id="home"
       aria-labelledby="hero-title"
-      className="relative isolate -mt-16 overflow-hidden pt-16"
+      className="relative isolate -mt-30 overflow-hidden pt-16"
     >
       <div className="mx-auto grid max-w-6xl items-center gap-16 px-5 pt-14 pb-16 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12 lg:pt-24 lg:pb-20">
         <Reveal>
-          <p className="inline-flex items-center gap-2.5 rounded-full border border-border bg-surface/70 py-1.5 pr-4 pl-2 text-xs font-medium text-foreground shadow-sm backdrop-blur sm:text-sm">
-            <span className="relative flex size-5 items-center justify-center rounded-full bg-success/15">
-              <span className="absolute inline-flex size-2.5 animate-ping rounded-full bg-success opacity-60 motion-reduce:animate-none" />
-              <span className="relative inline-flex size-2 rounded-full bg-success" />
-            </span>
-            {portfolio.availableFor}
-          </p>
-
+          
           <p className="mt-8 font-mono text-sm text-muted-foreground">
             Hi, I&apos;m <span className="font-semibold text-foreground">{portfolio.name}</span>
           </p>
